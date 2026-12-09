@@ -69,13 +69,10 @@ if command_exists mise; then
     # Trust this directory
     mise trust 2>/dev/null || true
 
-    # Install just (task runner) if not already installed
-    if ! command_exists just; then
-      print_color "Installing just (task runner) via mise..." "$YELLOW"
-      mise install just
-      mise use --global just
-    fi
-    print_color "✅ just task runner installed" "$GREEN"
+    # Install project tools pinned in mise.toml (gh, jq, just)
+    print_color "Installing project tools from mise.toml..." "$YELLOW"
+    mise install
+    print_color "✅ gh, jq and just installed" "$GREEN"
   else
     print_color "⚠️  mise is installed but not activated in your shell" "$YELLOW"
     print_color "   Add to your shell config (~/.zshrc or ~/.bashrc):" "$YELLOW"

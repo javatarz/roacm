@@ -1,0 +1,8 @@
+[tools]
+gh = "latest"
+jq = "latest"
+just = "latest"
+
+[settings]
+# Ruby and Node stay pinned in .ruby-version / .node-version (read by CI, rbenv, asdf, nvm…)
+idiomatic_version_file_enable_tools = ["ruby", "node"]

@@ -13,7 +13,6 @@ vendor/
 .docker-build-time
 .bundle-hash
 .bundle/
-mise.toml
 
 # Test Suite
 test-suite/reports/
