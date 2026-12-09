@@ -70,13 +70,19 @@ Each layer has narrow agents with one job, reads the previous layer's output, an
 
 ### Scout: the skeleton
 
+![scout]({{ site.url }}/assets/images/posts/2026-11-17-reverse-engineering-large-codebases-with-agents/scout.png){: .diagram-lg}
+
 The Scout never reads source code. It reads build files and build tool output, and produces the module list, module dependencies, file counts, and labels for what each directory is (frontend, infrastructure, migrations). Mostly pattern matching.
 
 ### Cartographer: the symbol index
 
+![cartographer]({{ site.url }}/assets/images/posts/2026-11-17-reverse-engineering-large-codebases-with-agents/cartographer.png){: .diagram-lg}
+
 One Cartographer per module. Each builds an index of classes, methods and call edges for its module, still without reading code into the context. The first version queried a language server (LSP) for symbols and incoming and outgoing calls. That changed later; more on that below.
 
 ### Specialists: domain knowledge
+
+![specialists]({{ site.url }}/assets/images/posts/2026-11-17-reverse-engineering-large-codebases-with-agents/specialists.png){: .diagram-lg}
 
 These agents read code, but only surgically. They use the index to jump to a specific class or method because they have a reason to: an `@Entity` annotation, a `@RestController`, a bean definition. Sweeping reads of a whole module aren't allowed.
 
@@ -86,15 +92,21 @@ These agents read code, but only surgically. They use the index to jump to a spe
 
 ### Surveyors: boundaries and flows
 
+![surveyors]({{ site.url }}/assets/images/posts/2026-11-17-reverse-engineering-large-codebases-with-agents/surveyors.png){: .diagram-lg}
+
 - **Surveyor** uses the call graph and class relationships to propose service boundaries inside the monolith.
 - **Port Mapper** finds the doors in and out: incoming APIs, outgoing calls, Kafka topics, message queues.
 - **Choreographer** traces business transactions and workflows, starting from `@Transactional` methods and following the call graph.
 
 ### Chronicler: the documents
 
+![chronicler]({{ site.url }}/assets/images/posts/2026-11-17-reverse-engineering-large-codebases-with-agents/chronicler.png){: .diagram-lg}
+
 A single agent that reads no code at all. It reads the outputs of every earlier layer and writes the documentation: architecture diagrams, domain documentation, the integration map.
 
 ### Conductor: holding it together
+
+![conductor]({{ site.url }}/assets/images/posts/2026-11-17-reverse-engineering-large-codebases-with-agents/conductor.png){: .diagram-lg}
 
 Someone has to decide how many Cartographers to start, notice when an Archaeologist fails, and re-run it. That's the Conductor. It does none of the work. It holds the pipeline state and starts subagents, which run in parallel and don't know about each other.
 
